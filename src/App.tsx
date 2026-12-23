@@ -154,7 +154,12 @@ function Projects() {
             {project.dates && <p className="project-dates">{project.dates}</p>}
             <p>{project.description}</p>
             <ul className="stack" aria-label="Tech stack">{project.stack.map((s) => <li key={s}>{s}</li>)}</ul>
-            {project.link && <a className="text-link" href={project.link} {...external}>View project</a>}
+            {(project.live || project.code) && (
+              <p className="project-links">
+                {project.live && <a className="text-link" href={project.live} {...external} aria-label={`Visit the ${project.name} site`}>Visit site</a>}
+                {project.code && <a className="text-link" href={project.code} {...external} aria-label={`View the ${project.name} code on GitHub`}>View code</a>}
+              </p>
+            )}
           </div>
         </div>
       </div>

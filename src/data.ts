@@ -105,7 +105,8 @@ export type Project = {
   dates?: string
   description: string
   stack: string[]
-  link?: string // add a live or GitHub URL and a "View project" link appears
+  live?: string // shows a "Visit site" link
+  code?: string // shows a "View code" link; the repository must be public
 }
 
 export const projects: Project[] = [
@@ -126,6 +127,8 @@ export const projects: Project[] = [
     description:
       'A responsive website for an educational institute, built from React components and hooks with straightforward navigation and hand-written CSS.',
     stack: ['React', 'JavaScript', 'CSS'],
+    live: 'https://edusity-seven-theta.vercel.app',
+    code: 'https://github.com/Rashijain2709/Edusity',
   },
   {
     id: 'quantum',
@@ -143,6 +146,8 @@ export const projects: Project[] = [
     dates: 'Sep 2023 – Oct 2023',
     description: 'A small responsive web app that works out your current age from your date of birth.',
     stack: ['HTML', 'CSS', 'JavaScript'],
+    live: 'https://my-age-tool.vercel.app/',
+    code: 'https://github.com/Rashijain2709/Age_Calculator',
   },
   {
     id: 'spotify',
@@ -150,6 +155,7 @@ export const projects: Project[] = [
     kind: 'Music player',
     description: 'A working Spotify clone where people log in and play songs through the Spotify Developer API.',
     stack: ['JavaScript', 'Spotify Developer API'],
+    code: 'https://github.com/Rashijain2709/Spotify_Clone_App',
   },
 ]
 
