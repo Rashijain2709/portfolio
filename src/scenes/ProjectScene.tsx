@@ -26,6 +26,50 @@ function useTime(fn: (t: number) => void) {
   useFrame((s) => fn(still.current ? 1 : s.clock.elapsedTime))
 }
 
+/** Slanted stripes shared by both bars of the clapperboard. */
+function Stripes({ y }: { y: number }) {
+  return [-1.2, -0.6, 0, 0.6, 1.2].map((x) => (
+    <group key={x} position={[x, y, 0]} rotation-z={-0.5}>
+      <Box size={[0.24, 0.4, 0.27]} color={C.white} r={0.02} />
+    </group>
+  ))
+}
+
+function Clapperboard() {
+  const arm = useRef<Group>(null)
+  useTime((t) => {
+    // Opens slowly, then snaps shut.
+    const p = (t % 3.2) / 3.2
+    const open = p < 0.72 ? Math.sin((p / 0.72) * (Math.PI / 2)) : Math.max(0, 1 - (p - 0.72) / 0.06)
+    if (arm.current) arm.current.rotation.z = 0.04 + open * 0.42
+  })
+  return (
+    <group position-y={-0.55} rotation-y={-0.3}>
+      <Box size={[3.1, 1.85, 0.22]} at={[0, -0.35, 0]} color={C.ink} r={0.07} />
+      <Box size={[3.1, 0.42, 0.24]} at={[0, 0.8, 0]} color={C.cobalt} r={0.04} />
+      <Stripes y={0.8} />
+      <group ref={arm} position={[-1.5, 1.03, 0]}>
+        <group position={[1.5, 0.22, 0]}>
+          <Box size={[3.1, 0.42, 0.24]} color={C.cobalt} r={0.04} />
+          <Stripes y={0} />
+        </group>
+      </group>
+      <mesh position={[-1.42, 1.03, 0.14]} rotation-x={Math.PI / 2} castShadow>
+        <cylinderGeometry args={[0.1, 0.1, 0.12, 28]} />
+        <Mat color={C.sun} />
+      </mesh>
+      <mesh position={[0, -0.35, 0.14]} rotation-x={Math.PI / 2} castShadow receiveShadow>
+        <cylinderGeometry args={[0.58, 0.58, 0.12, 48]} />
+        <Mat color={C.coral} />
+      </mesh>
+      <mesh position={[0.05, -0.35, 0.24]} rotation={[Math.PI / 2, Math.PI / 2, 0]} castShadow>
+        <cylinderGeometry args={[0.3, 0.3, 0.1, 3]} />
+        <Mat color={C.white} />
+      </mesh>
+    </group>
+  )
+}
+
 function Posts() {
   const pages = useRef<(Group | null)[]>([])
   useTime((t) => pages.current.forEach((g, i) => {
@@ -180,6 +224,7 @@ function Record() {
 }
 
 const MODELS: Record<ProjectId, () => ReactNode> = {
+  movies: Clapperboard,
   weblog: Posts,
   edusphere: Globe,
   quantum: Parcels,

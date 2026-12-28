@@ -74,18 +74,18 @@ export type Skill = { name: string; cap: string; group: SkillGroup; usedIn: stri
 // `cap` is the short label printed on the 3D key. `usedIn` comes from the resume.
 export const skills: Skill[] = [
   { name: 'HTML5', cap: 'HTML5', group: 'Language', usedIn: ['Weblog', 'AgePulse'] },
-  { name: 'CSS3', cap: 'CSS3', group: 'Language', usedIn: ['Weblog', 'Edusphere', 'AgePulse'] },
-  { name: 'JavaScript (ES6+)', cap: 'JS', group: 'Language', usedIn: ['T72 Endeavours', 'Weblog', 'Edusphere', 'Spotify Clone'] },
+  { name: 'CSS3', cap: 'CSS3', group: 'Language', usedIn: ['Movie Watchlist', 'Weblog', 'Edusphere', 'AgePulse'] },
+  { name: 'JavaScript (ES6+)', cap: 'JS', group: 'Language', usedIn: ['T72 Endeavours', 'Movie Watchlist', 'Weblog', 'Edusphere', 'Spotify Clone'] },
   { name: 'TypeScript', cap: 'TS', group: 'Language', usedIn: ['Ada Lovelace Technologies'] },
   { name: 'Python', cap: 'Python', group: 'Language', usedIn: ['RedBeryl Tech Solutions', 'QuantumCommerce Pro'] },
   { name: 'SQL', cap: 'SQL', group: 'Language', usedIn: ['QuantumCommerce Pro'] },
   { name: 'Git', cap: 'Git', group: 'Tools', usedIn: [] },
-  { name: 'React.js', cap: 'React', group: 'Interface', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Weblog', 'Edusphere'] },
+  { name: 'React.js', cap: 'React', group: 'Interface', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Movie Watchlist', 'Weblog', 'Edusphere'] },
   { name: 'Next.js', cap: 'Next', group: 'Interface', usedIn: [] },
   { name: 'Tailwind CSS', cap: 'Tailwind', group: 'Interface', usedIn: [] },
   { name: 'Bootstrap', cap: 'Bootstrap', group: 'Interface', usedIn: [] },
   { name: 'Redux', cap: 'Redux', group: 'State & data', usedIn: ['T72 Endeavours'] },
-  { name: 'Context API', cap: 'Context', group: 'State & data', usedIn: ['T72 Endeavours'] },
+  { name: 'Context API', cap: 'Context', group: 'State & data', usedIn: ['T72 Endeavours', 'Movie Watchlist'] },
   { name: 'GitHub', cap: 'GitHub', group: 'Tools', usedIn: [] },
   { name: 'Node.js', cap: 'Node', group: 'Backend', usedIn: ['Weblog'] },
   { name: 'Express.js', cap: 'Express', group: 'Backend', usedIn: ['Weblog'] },
@@ -96,7 +96,7 @@ export const skills: Skill[] = [
   { name: 'Postman', cap: 'Postman', group: 'Tools', usedIn: ['T72 Endeavours', 'QuantumCommerce Pro'] },
 ]
 
-export type ProjectId = 'weblog' | 'edusphere' | 'quantum' | 'agepulse' | 'spotify'
+export type ProjectId = 'movies' | 'weblog' | 'edusphere' | 'quantum' | 'agepulse' | 'spotify'
 
 export type Project = {
   id: ProjectId
@@ -110,6 +110,17 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'movies',
+    name: 'Movie Watchlist',
+    kind: 'Movie search and watchlist',
+    dates: 'Aug 2025',
+    description:
+      'Search for any movie through the OMDb API, open its details, and save it to a personal watchlist. The list is shared across pages with Context API and kept in the browser, so it is still there on the next visit.',
+    stack: ['React', 'React Router', 'Context API', 'OMDb API', 'CSS'],
+    live: 'https://rashi-movie-watchlist.vercel.app/',
+    code: 'https://github.com/Rashijain2709/movie-watchlist',
+  },
   {
     id: 'weblog',
     name: 'Weblog',
