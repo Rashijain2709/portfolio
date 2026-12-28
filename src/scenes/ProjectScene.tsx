@@ -26,6 +26,35 @@ function useTime(fn: (t: number) => void) {
   useFrame((s) => fn(still.current ? 1 : s.clock.elapsedTime))
 }
 
+/** A planning board: one row per person, with a bar showing how much of their time is booked. */
+function PlanningBoard() {
+  const bars = useRef<(Group | null)[]>([])
+  const rows = [C.coral, C.cobalt, C.sun]
+  useTime((t) => bars.current.forEach((g, i) => {
+    if (g) g.scale.x = 0.62 + Math.sin(t * 0.9 + i * 1.9) * 0.32
+  }))
+  return (
+    <group rotation-y={-0.3}>
+      <Box size={[3.7, 2.9, 0.2]} color={C.ink} r={0.09} />
+      <Box size={[3.4, 2.6, 0.1]} at={[0, 0, 0.1]} color={C.white} r={0.05} />
+      {rows.map((color, i) => (
+        <group key={color} position={[0, (1 - i) * 0.8 + 0.06, 0.2]}>
+          <mesh position={[-1.25, 0.14, 0.08]} castShadow>
+            <sphereGeometry args={[0.16, 28, 28]} /><Mat color={color} />
+          </mesh>
+          <mesh position={[-1.25, -0.2, 0.06]} castShadow>
+            <capsuleGeometry args={[0.16, 0.16, 8, 24]} /><Mat color={color} />
+          </mesh>
+          <Box size={[2.2, 0.36, 0.08]} at={[0.35, 0, 0]} color={C.sky} />
+          <group ref={(g) => { bars.current[i] = g }} position={[-0.75, 0, 0.1]}>
+            <Box size={[2.2, 0.36, 0.18]} at={[1.1, 0, 0]} color={color} />
+          </group>
+        </group>
+      ))}
+    </group>
+  )
+}
+
 /** Slanted stripes shared by both bars of the clapperboard. */
 function Stripes({ y }: { y: number }) {
   return [-1.2, -0.6, 0, 0.6, 1.2].map((x) => (
@@ -224,6 +253,7 @@ function Record() {
 }
 
 const MODELS: Record<ProjectId, () => ReactNode> = {
+  resources: PlanningBoard,
   movies: Clapperboard,
   weblog: Posts,
   edusphere: Globe,

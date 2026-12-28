@@ -76,27 +76,27 @@ export const skills: Skill[] = [
   { name: 'HTML5', cap: 'HTML5', group: 'Language', usedIn: ['Weblog', 'AgePulse'] },
   { name: 'CSS3', cap: 'CSS3', group: 'Language', usedIn: ['Movie Watchlist', 'Weblog', 'Edusphere', 'AgePulse'] },
   { name: 'JavaScript (ES6+)', cap: 'JS', group: 'Language', usedIn: ['T72 Endeavours', 'Movie Watchlist', 'Weblog', 'Edusphere', 'Spotify Clone'] },
-  { name: 'TypeScript', cap: 'TS', group: 'Language', usedIn: ['Ada Lovelace Technologies'] },
+  { name: 'TypeScript', cap: 'TS', group: 'Language', usedIn: ['Ada Lovelace Technologies', 'Resource Management'] },
   { name: 'Python', cap: 'Python', group: 'Language', usedIn: ['RedBeryl Tech Solutions', 'QuantumCommerce Pro'] },
   { name: 'SQL', cap: 'SQL', group: 'Language', usedIn: ['QuantumCommerce Pro'] },
   { name: 'Git', cap: 'Git', group: 'Tools', usedIn: [] },
-  { name: 'React.js', cap: 'React', group: 'Interface', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Movie Watchlist', 'Weblog', 'Edusphere'] },
+  { name: 'React.js', cap: 'React', group: 'Interface', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Resource Management', 'Movie Watchlist', 'Weblog', 'Edusphere'] },
   { name: 'Next.js', cap: 'Next', group: 'Interface', usedIn: [] },
-  { name: 'Tailwind CSS', cap: 'Tailwind', group: 'Interface', usedIn: [] },
+  { name: 'Tailwind CSS', cap: 'Tailwind', group: 'Interface', usedIn: ['Resource Management'] },
   { name: 'Bootstrap', cap: 'Bootstrap', group: 'Interface', usedIn: [] },
   { name: 'Redux', cap: 'Redux', group: 'State & data', usedIn: ['T72 Endeavours'] },
   { name: 'Context API', cap: 'Context', group: 'State & data', usedIn: ['T72 Endeavours', 'Movie Watchlist'] },
   { name: 'GitHub', cap: 'GitHub', group: 'Tools', usedIn: [] },
-  { name: 'Node.js', cap: 'Node', group: 'Backend', usedIn: ['Weblog'] },
-  { name: 'Express.js', cap: 'Express', group: 'Backend', usedIn: ['Weblog'] },
-  { name: 'MongoDB', cap: 'Mongo', group: 'Backend', usedIn: ['Weblog'] },
+  { name: 'Node.js', cap: 'Node', group: 'Backend', usedIn: ['Resource Management', 'Weblog'] },
+  { name: 'Express.js', cap: 'Express', group: 'Backend', usedIn: ['Resource Management', 'Weblog'] },
+  { name: 'MongoDB', cap: 'Mongo', group: 'Backend', usedIn: ['Resource Management', 'Weblog'] },
   { name: 'Flask', cap: 'Flask', group: 'Backend', usedIn: ['RedBeryl Tech Solutions', 'QuantumCommerce Pro'] },
   { name: 'TanStack Query', cap: 'Query', group: 'State & data', usedIn: ['Ada Lovelace Technologies'] },
-  { name: 'REST API', cap: 'REST', group: 'State & data', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Weblog'] },
+  { name: 'REST API', cap: 'REST', group: 'State & data', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Resource Management', 'Weblog'] },
   { name: 'Postman', cap: 'Postman', group: 'Tools', usedIn: ['T72 Endeavours', 'QuantumCommerce Pro'] },
 ]
 
-export type ProjectId = 'movies' | 'weblog' | 'edusphere' | 'quantum' | 'agepulse' | 'spotify'
+export type ProjectId = 'resources' | 'movies' | 'weblog' | 'edusphere' | 'quantum' | 'agepulse' | 'spotify'
 
 export type Project = {
   id: ProjectId
@@ -110,6 +110,16 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'resources',
+    name: 'Resource Management',
+    kind: 'Team planning app',
+    description:
+      'Managers assign engineers to projects and see how much capacity each person has left. Engineers sign in to see their own work. Each role has its own access, and two demo accounts let you look around without signing up.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'JWT'],
+    live: 'https://rashi-resource-management.vercel.app/',
+    code: 'https://github.com/Rashijain2709/engineering-resource-management',
+  },
   {
     id: 'movies',
     name: 'Movie Watchlist',
