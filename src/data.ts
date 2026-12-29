@@ -126,7 +126,7 @@ export const projects: Project[] = [
     kind: 'Full stack clothes shop',
     dates: 'May 2024 – Dec 2026',
     description:
-      'An online clothes shop for India, with prices in rupees. Shoppers create an account, check out with test payments, follow their orders and review what they bought. An admin area manages products, stock and orders, and two demo accounts let you look around without signing up.',
+      'An online clothes shop for India, with prices in rupees. Shoppers create an account, check out with test payments, follow their orders and review what they bought. An admin area manages products, stock and orders.',
     stack: ['React', 'Context API', 'SCSS', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     live: 'https://retail-rush-india.vercel.app/',
     code: 'https://github.com/Rashijain2709/E-Commerce',
