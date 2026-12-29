@@ -3,7 +3,9 @@
 export const profile = {
   name: 'Rashi Jain',
   role: 'Frontend Developer',
-  location: 'Mumbai, Maharashtra',
+  location: 'Mumbai, India',
+  experience: '2.5',
+  photo: '', // a file in public/, for example './rashi.jpg'. Empty hides the photo.
   email: 'rjrashijain2709@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rjrashi2709/',
   github: 'https://github.com/Rashijain2709',
@@ -67,6 +69,14 @@ export const jobs: Job[] = [
   },
 ]
 
+// What Rashi can do, and where it was done before.
+export const services: { name: string; text: string; proof: string }[] = [
+  { name: 'Web app interfaces', text: 'Screens in React and TypeScript, from sign-in to admin pages, split into parts a team can reuse.', proof: 'ERP portal, Ada Lovelace Technologies' },
+  { name: 'Payments and online shops', text: 'Money transfers, bill payments, carts and checkout, with clear steps and useful error messages.', proof: 'Payment app at T72 Endeavours, and Retail Rush' },
+  { name: 'APIs and live data', text: 'REST APIs connected with TanStack Query, Redux or Context API, so the screen always shows the latest data.', proof: 'Ada Lovelace Technologies and T72 Endeavours' },
+  { name: 'Full stack projects', text: 'The server too: Node.js, Express and MongoDB, with accounts, roles and tests, put online.', proof: 'Retail Rush and Resource Management' },
+]
+
 export type SkillGroup = 'Language' | 'Interface' | 'State & data' | 'Backend' | 'Tools'
 
 export type Skill = { name: string; cap: string; group: SkillGroup; usedIn: string[] }
@@ -105,24 +115,16 @@ export type Project = {
   dates?: string
   description: string
   stack: string[]
+  image?: string // a screenshot in public/projects/
   live?: string // shows a "Visit site" link
   code?: string // shows a "View code" link; the repository must be public
 }
 
 export const projects: Project[] = [
   {
-    id: 'resources',
-    name: 'Resource Management',
-    kind: 'Team planning app',
-    description:
-      'Managers assign engineers to projects and see how much capacity each person has left. Engineers sign in to see their own work. Each role has its own access, and two demo accounts let you look around without signing up.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'JWT'],
-    live: 'https://rashi-resource-management.vercel.app/',
-    code: 'https://github.com/Rashijain2709/engineering-resource-management',
-  },
-  {
     id: 'shopper',
     name: 'Retail Rush',
+    image: './projects/shopper.jpg',
     kind: 'Full stack clothes shop',
     dates: 'May 2024 – Dec 2026',
     description:
@@ -132,8 +134,20 @@ export const projects: Project[] = [
     code: 'https://github.com/Rashijain2709/E-Commerce',
   },
   {
+    id: 'resources',
+    name: 'Resource Management',
+    image: './projects/resources.jpg',
+    kind: 'Team planning app',
+    description:
+      'Managers assign engineers to projects and see how much capacity each person has left. Engineers sign in to see their own work. Each role has its own access, and two demo accounts let you look around without signing up.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'JWT'],
+    live: 'https://rashi-resource-management.vercel.app/',
+    code: 'https://github.com/Rashijain2709/engineering-resource-management',
+  },
+  {
     id: 'movies',
     name: 'Movie Watchlist',
+    image: './projects/movies.jpg',
     kind: 'Movie search and watchlist',
     dates: 'Aug 2025',
     description:
@@ -154,6 +168,7 @@ export const projects: Project[] = [
   {
     id: 'edusphere',
     name: 'Edusphere',
+    image: './projects/edusphere.jpg',
     kind: 'Educational institute website',
     dates: 'Feb 2024 – Mar 2024',
     description:
@@ -174,6 +189,7 @@ export const projects: Project[] = [
   {
     id: 'agepulse',
     name: 'AgePulse',
+    image: './projects/agepulse.jpg',
     kind: 'Age calculator',
     dates: 'Sep 2023 – Oct 2023',
     description: 'A small responsive web app that works out your current age from your date of birth.',
