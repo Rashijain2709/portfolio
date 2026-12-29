@@ -55,6 +55,30 @@ function PlanningBoard() {
   )
 }
 
+/** A shopping bag with a swinging price tag. */
+function ShoppingBag() {
+  const tag = useRef<Group>(null)
+  useTime((t) => { if (tag.current) tag.current.rotation.z = Math.sin(t * 1.8) * 0.28 })
+  return (
+    <group position-y={-0.45} rotation-y={-0.35}>
+      <Box size={[2.3, 2.5, 1.1]} color={C.coral} r={0.08} />
+      <Box size={[2.1, 0.08, 0.9]} at={[0, 1.24, 0]} color={C.ink} r={0.03} />
+      <Box size={[2.33, 0.34, 1.13]} at={[0, -0.85, 0]} color={C.sun} r={0.04} />
+      {[0.42, -0.42].map((z) => (
+        <mesh key={z} position={[0, 1.2, z]} castShadow>
+          <torusGeometry args={[0.58, 0.065, 16, 48, Math.PI]} /><Mat color={C.ink} />
+        </mesh>
+      ))}
+      <group ref={tag} position={[0.58, 1.18, 0.6]}>
+        <Box size={[0.04, 0.5, 0.03]} at={[0, -0.25, 0]} color={C.ink} r={0.01} />
+        <Box size={[0.62, 0.86, 0.08]} at={[0, -0.88, 0.02]} color={C.white} />
+        <Box size={[0.4, 0.1, 0.05]} at={[0, -0.78, 0.07]} color={C.cobalt} r={0.02} />
+        <Box size={[0.26, 0.1, 0.05]} at={[-0.07, -1.0, 0.07]} color={C.sky} r={0.02} />
+      </group>
+    </group>
+  )
+}
+
 /** Slanted stripes shared by both bars of the clapperboard. */
 function Stripes({ y }: { y: number }) {
   return [-1.2, -0.6, 0, 0.6, 1.2].map((x) => (
@@ -254,6 +278,7 @@ function Record() {
 
 const MODELS: Record<ProjectId, () => ReactNode> = {
   resources: PlanningBoard,
+  shopper: ShoppingBag,
   movies: Clapperboard,
   weblog: Posts,
   edusphere: Globe,
