@@ -86,8 +86,8 @@ export type Skill = { name: string; cap: string; group: SkillGroup; usedIn: stri
 
 // `cap` is the short label printed on the 3D key. `usedIn` comes from the resume.
 export const skills: Skill[] = [
-  { name: 'HTML5', cap: 'HTML5', group: 'Language', usedIn: ['Weblog', 'AgePulse'] },
-  { name: 'CSS3', cap: 'CSS3', group: 'Language', usedIn: ['Movie Watchlist', 'Weblog', 'Edusphere', 'AgePulse'] },
+  { name: 'HTML5', cap: 'HTML5', group: 'Language', usedIn: ['Weblog'] },
+  { name: 'CSS3', cap: 'CSS3', group: 'Language', usedIn: ['Movie Watchlist', 'Weblog', 'Edusphere'] },
   { name: 'JavaScript (ES6+)', cap: 'JS', group: 'Language', usedIn: ['T72 Endeavours', 'Retail Rush', 'Movie Watchlist', 'Weblog', 'Edusphere', 'Spotify Clone'] },
   { name: 'TypeScript', cap: 'TS', group: 'Language', usedIn: ['Ada Lovelace Technologies', 'Resource Management', 'Next Round'] },
   { name: 'SQL', cap: 'SQL', group: 'Language', usedIn: [] },
@@ -107,7 +107,7 @@ export const skills: Skill[] = [
   { name: 'Postman', cap: 'Postman', group: 'Tools', usedIn: ['T72 Endeavours'] },
 ]
 
-export type ProjectId = 'next-round' | 'resources' | 'shopper' | 'movies' | 'weblog' | 'edusphere' | 'agepulse' | 'spotify'
+export type ProjectId = 'next-round' | 'resources' | 'shopper' | 'movies' | 'weblog' | 'edusphere' | 'spotify'
 
 export type Project = {
   id: ProjectId
@@ -189,17 +189,6 @@ export const projects: Project[] = [
     stack: ['React', 'JavaScript', 'CSS'],
     live: 'https://edusity-seven-theta.vercel.app',
     code: 'https://github.com/Rashijain2709/Edusity',
-  },
-  {
-    id: 'agepulse',
-    name: 'AgePulse',
-    image: './projects/agepulse.jpg',
-    kind: 'Age calculator',
-    dates: 'Sep 2023 – Oct 2023',
-    description: 'A small responsive web app that works out your current age from your date of birth.',
-    stack: ['HTML', 'CSS', 'JavaScript'],
-    live: 'https://my-age-tool.vercel.app/',
-    code: 'https://github.com/Rashijain2709/Age_Calculator',
   },
   {
     id: 'spotify',
