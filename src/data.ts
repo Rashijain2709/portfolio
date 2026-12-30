@@ -89,12 +89,12 @@ export const skills: Skill[] = [
   { name: 'HTML5', cap: 'HTML5', group: 'Language', usedIn: ['Weblog', 'AgePulse'] },
   { name: 'CSS3', cap: 'CSS3', group: 'Language', usedIn: ['Movie Watchlist', 'Weblog', 'Edusphere', 'AgePulse'] },
   { name: 'JavaScript (ES6+)', cap: 'JS', group: 'Language', usedIn: ['T72 Endeavours', 'Retail Rush', 'Movie Watchlist', 'Weblog', 'Edusphere', 'Spotify Clone'] },
-  { name: 'TypeScript', cap: 'TS', group: 'Language', usedIn: ['Ada Lovelace Technologies', 'Resource Management'] },
+  { name: 'TypeScript', cap: 'TS', group: 'Language', usedIn: ['Ada Lovelace Technologies', 'Resource Management', 'Next Round'] },
   { name: 'SQL', cap: 'SQL', group: 'Language', usedIn: [] },
   { name: 'Git', cap: 'Git', group: 'Tools', usedIn: [] },
-  { name: 'React.js', cap: 'React', group: 'Interface', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Resource Management', 'Retail Rush', 'Movie Watchlist', 'Weblog', 'Edusphere'] },
-  { name: 'Next.js', cap: 'Next', group: 'Interface', usedIn: [] },
-  { name: 'Tailwind CSS', cap: 'Tailwind', group: 'Interface', usedIn: ['Resource Management'] },
+  { name: 'React.js', cap: 'React', group: 'Interface', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Resource Management', 'Next Round', 'Retail Rush', 'Movie Watchlist', 'Weblog', 'Edusphere'] },
+  { name: 'Next.js', cap: 'Next', group: 'Interface', usedIn: ['Next Round'] },
+  { name: 'Tailwind CSS', cap: 'Tailwind', group: 'Interface', usedIn: ['Resource Management', 'Next Round'] },
   { name: 'Bootstrap', cap: 'Bootstrap', group: 'Interface', usedIn: [] },
   { name: 'Redux', cap: 'Redux', group: 'State & data', usedIn: ['T72 Endeavours'] },
   { name: 'Context API', cap: 'Context', group: 'State & data', usedIn: ['T72 Endeavours', 'Retail Rush', 'Movie Watchlist'] },
@@ -107,7 +107,7 @@ export const skills: Skill[] = [
   { name: 'Postman', cap: 'Postman', group: 'Tools', usedIn: ['T72 Endeavours'] },
 ]
 
-export type ProjectId = 'resources' | 'shopper' | 'movies' | 'weblog' | 'edusphere' | 'agepulse' | 'spotify'
+export type ProjectId = 'next-round' | 'resources' | 'shopper' | 'movies' | 'weblog' | 'edusphere' | 'agepulse' | 'spotify'
 
 export type Project = {
   id: ProjectId
@@ -133,6 +133,18 @@ export const projects: Project[] = [
     stack: ['React', 'Context API', 'SCSS', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     live: 'https://retail-rush-india.vercel.app/',
     code: 'https://github.com/Rashijain2709/E-Commerce',
+  },
+  {
+    id: 'next-round',
+    name: 'Next Round',
+    image: './projects/next-round.jpg',
+    kind: 'Job application tracker',
+    dates: 'Dec 2026',
+    description:
+      'A board for a job search. Drag each application from Applied to Interview to Offer, get reminders to follow up, and see how many applications lead to an interview. It works without an account, and automatic tests check its main parts.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'dnd kit', 'Vitest'],
+    live: 'https://next-round-tracker.vercel.app/',
+    code: 'https://github.com/Rashijain2709/next-round',
   },
   {
     id: 'resources',
