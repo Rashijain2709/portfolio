@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { education, jobs, profile, projects, services, skills, training, type Project, type SkillGroup } from './data'
 
 // Text renders immediately; the 3D code loads after it.
@@ -183,27 +183,49 @@ function ProjectLinks({ project }: { project: Project }) {
   )
 }
 
+function ProjectWindow({ project, onClose }: { project: Project; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    dialog.current?.showModal()
+  }, [])
+  const close = () => dialog.current?.close()
+  return (
+    // The dialog fills the screen, so a click on it and not on the panel is a click outside.
+    <dialog ref={dialog} className="project-window" aria-labelledby="project-window-title" onClose={onClose} onClick={(e) => e.target === e.currentTarget && close()}>
+      <div className="project-panel">
+        <button type="button" className="project-close" onClick={close} aria-label="Close">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+        </button>
+        <h2 id="project-window-title">{project.name}</h2>
+        <img src={project.image} alt={`The ${project.name} site`} />
+        <h3>{project.kind}</h3>
+        <p>{project.description}</p>
+        <p className="quiet">Built with {project.stack.join(', ')}</p>
+        <p className="project-buttons">
+          {project.live && <a className="button" href={project.live} {...external} aria-label={`Visit the ${project.name} site`}>Visit site</a>}
+          {project.code && <a className="button outline" href={project.code} {...external} aria-label={`View the ${project.name} code on GitHub`}>View code</a>}
+        </p>
+      </div>
+    </dialog>
+  )
+}
+
 function Projects() {
+  const [open, setOpen] = useState<Project | null>(null)
   return (
     <section className="wrap section" id="projects">
       <h2>My latest projects</h2>
-      <p className="section-intro">These are real pictures of the live sites. <span className="mouse-hint">Rest your mouse on one to see more of the page.</span></p>
+      <p className="section-intro">These are real pictures of the live sites. Open one to see the whole page and read about it.</p>
       <div className="projects">
         {projects.filter((p) => p.image).map((p) => (
-          <article key={p.id} className="project">
-            <a className="project-shot" href={p.live} {...external} tabIndex={-1} aria-hidden="true">
-              <img src={p.image} alt="" loading="lazy" />
-            </a>
-            <div className="project-info">
-              <h3>{p.name}</h3>
-              <p className="project-kind">{p.kind}</p>
-              <p>{p.description}</p>
-              <p className="quiet">{p.stack.join(', ')}</p>
-              <ProjectLinks project={p} />
-            </div>
-          </article>
+          <button key={p.id} type="button" className="project" aria-haspopup="dialog" onClick={() => setOpen(p)}>
+            <span className="project-shot"><img src={p.image} alt="" loading="lazy" /></span>
+            <span className="project-name">{p.name}</span>
+            <span className="project-kind">{p.kind}</span>
+          </button>
         ))}
       </div>
+      {open && <ProjectWindow key={open.id} project={open} onClose={() => setOpen(null)} />}
       <h3 className="more-title">More things I’ve built</h3>
       <ul className="more">
         {projects.filter((p) => !p.image).map((p) => (
