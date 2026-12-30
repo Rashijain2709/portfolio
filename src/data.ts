@@ -89,14 +89,14 @@ export const skills: Skill[] = [
   { name: 'HTML5', cap: 'HTML5', group: 'Language', usedIn: ['Weblog'] },
   { name: 'CSS3', cap: 'CSS3', group: 'Language', usedIn: ['Movie Watchlist', 'Weblog', 'Edusphere'] },
   { name: 'JavaScript (ES6+)', cap: 'JS', group: 'Language', usedIn: ['T72 Endeavours', 'Retail Rush', 'Movie Watchlist', 'Weblog', 'Edusphere', 'Spotify Clone'] },
-  { name: 'TypeScript', cap: 'TS', group: 'Language', usedIn: ['Ada Lovelace Technologies', 'Resource Management', 'Next Round'] },
+  { name: 'TypeScript', cap: 'TS', group: 'Language', usedIn: ['Ada Lovelace Technologies', 'Resource Management', 'Raseed', 'Next Round'] },
   { name: 'SQL', cap: 'SQL', group: 'Language', usedIn: [] },
   { name: 'Git', cap: 'Git', group: 'Tools', usedIn: [] },
-  { name: 'React.js', cap: 'React', group: 'Interface', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Resource Management', 'Next Round', 'Retail Rush', 'Movie Watchlist', 'Weblog', 'Edusphere'] },
+  { name: 'React.js', cap: 'React', group: 'Interface', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Resource Management', 'Raseed', 'Next Round', 'Retail Rush', 'Movie Watchlist', 'Weblog', 'Edusphere'] },
   { name: 'Next.js', cap: 'Next', group: 'Interface', usedIn: ['Next Round'] },
-  { name: 'Tailwind CSS', cap: 'Tailwind', group: 'Interface', usedIn: ['Resource Management', 'Next Round'] },
+  { name: 'Tailwind CSS', cap: 'Tailwind', group: 'Interface', usedIn: ['Resource Management', 'Raseed', 'Next Round'] },
   { name: 'Bootstrap', cap: 'Bootstrap', group: 'Interface', usedIn: [] },
-  { name: 'Redux', cap: 'Redux', group: 'State & data', usedIn: ['T72 Endeavours'] },
+  { name: 'Redux', cap: 'Redux', group: 'State & data', usedIn: ['T72 Endeavours', 'Raseed'] },
   { name: 'Context API', cap: 'Context', group: 'State & data', usedIn: ['T72 Endeavours', 'Retail Rush', 'Movie Watchlist'] },
   { name: 'GitHub', cap: 'GitHub', group: 'Tools', usedIn: [] },
   { name: 'Node.js', cap: 'Node', group: 'Backend', usedIn: ['Resource Management', 'Retail Rush', 'Weblog'] },
@@ -107,7 +107,7 @@ export const skills: Skill[] = [
   { name: 'Postman', cap: 'Postman', group: 'Tools', usedIn: ['T72 Endeavours'] },
 ]
 
-export type ProjectId = 'next-round' | 'resources' | 'shopper' | 'movies' | 'weblog' | 'edusphere' | 'spotify'
+export type ProjectId = 'raseed' | 'next-round' | 'resources' | 'shopper' | 'movies' | 'weblog' | 'edusphere' | 'spotify'
 
 export type Project = {
   id: ProjectId
@@ -133,6 +133,18 @@ export const projects: Project[] = [
     stack: ['React', 'Context API', 'SCSS', 'Node.js', 'Express', 'MongoDB', 'JWT'],
     live: 'https://retail-rush-india.vercel.app/',
     code: 'https://github.com/Rashijain2709/E-Commerce',
+  },
+  {
+    id: 'raseed',
+    name: 'Raseed',
+    image: './projects/raseed.jpg',
+    kind: 'GST invoice maker',
+    dates: 'Dec 2026',
+    description:
+      'Makes GST invoices for Indian businesses. It works out CGST, SGST and IGST, shows the invoice while you type, and downloads it as a PDF with a UPI code to pay. It also finds typing mistakes in a GSTIN and adds up the tax for each month.',
+    stack: ['React', 'TypeScript', 'Redux Toolkit', 'React Router', 'Tailwind CSS', 'React PDF', 'Vitest'],
+    live: 'https://raseed-gst.vercel.app/',
+    code: 'https://github.com/Rashijain2709/raseed',
   },
   {
     id: 'next-round',
