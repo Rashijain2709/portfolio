@@ -157,7 +157,7 @@ h1 { font-size: clamp(2.9rem, 6vw, 5.4rem); line-height: 1; margin: .5rem 0 .9re
 .contact-list a:hover { color: #fff; }
 .chat.button.on-dark { margin-top: 1.75rem; padding-inline: 2rem; font-size: 1.35rem; }
 .contact :focus-visible { outline-color: var(--sun); }
-.colophon { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .1rem 1.5rem; margin-top: clamp(3.5rem, 7vw, 6rem); padding: 1.35rem 5rem; background: var(--grad); }
+.colophon { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .1rem .6rem; margin-top: clamp(3.5rem, 7vw, 6rem); padding: 1.35rem 5rem; background: var(--grad); }
 .colophon a { display: inline-block; padding-block: .2rem; font-weight: 700; text-underline-offset: .2em; }
 .colophon a:hover { color: var(--sun); }
 .colophon span { padding-block: .2rem; }
@@ -195,3 +195,5 @@ h1 { font-size: clamp(2.9rem, 6vw, 5.4rem); line-height: 1; margin: .5rem 0 .9re
 }
 
 @media (max-width: 380px) { .social { gap: 0; } .site-header { gap: .5rem; } .social a { width: 2.5rem; } }
+/* The bottom line wraps in two here, so it needs no divider. */
+@media (max-width: 620px) { .colophon { flex-direction: column; align-items: center; } .colophon .bar { display: none; } }

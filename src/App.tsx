@@ -289,6 +289,7 @@ function Contact() {
       </div>
       <p className="colophon">
         <span>Created by <a href="#top" title="Back to top">{profile.name}</a></span>
+        <span className="bar" aria-hidden="true">|</span>
         <span>© {new Date().getFullYear()} All rights reserved</span>
       </p>
     </footer>
