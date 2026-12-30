@@ -176,7 +176,7 @@ h1 { font-size: clamp(2.9rem, 6vw, 5.4rem); line-height: 1; margin: .5rem 0 .9re
   .hero-copy { padding: 6.5rem var(--gutter) 2rem; }
   .site-header { justify-content: flex-start; }
   .social { margin-left: auto; order: 2; }
-  .menu-button { display: block; order: 3; min-height: 2.75rem; padding: 0 1rem; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 600; }
+  .menu-button { display: grid; place-items: center; flex: none; order: 3; width: 2.9rem; height: 2.9rem; padding: 0; border: 0; border-radius: 10px; background: var(--ink); color: #fff; }
   nav { display: none; }
   nav.open { position: absolute; inset: 100% 0 auto; display: grid; gap: 0; padding: .5rem var(--gutter) 1.5rem; background: var(--grad); box-shadow: 0 16px 24px rgb(43 18 48 / 25%); }
   nav.open a { padding: .8rem 0; border-bottom: 1px solid rgb(255 255 255 / 35%); font-size: 1.2rem; }
