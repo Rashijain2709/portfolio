@@ -99,11 +99,11 @@ export const skills: Skill[] = [
   { name: 'Redux', cap: 'Redux', group: 'State & data', usedIn: ['T72 Endeavours', 'Raseed'] },
   { name: 'Context API', cap: 'Context', group: 'State & data', usedIn: ['T72 Endeavours', 'Retail Rush', 'Movie Watchlist'] },
   { name: 'GitHub', cap: 'GitHub', group: 'Tools', usedIn: [] },
-  { name: 'Node.js', cap: 'Node', group: 'Backend', usedIn: ['Resource Management', 'Retail Rush', 'Weblog'] },
-  { name: 'Express.js', cap: 'Express', group: 'Backend', usedIn: ['Resource Management', 'Retail Rush', 'Weblog'] },
-  { name: 'MongoDB', cap: 'Mongo', group: 'Backend', usedIn: ['Resource Management', 'Retail Rush', 'Weblog'] },
+  { name: 'Node.js', cap: 'Node', group: 'Backend', usedIn: ['Resource Management', 'Raseed', 'Retail Rush', 'Weblog'] },
+  { name: 'Express.js', cap: 'Express', group: 'Backend', usedIn: ['Resource Management', 'Raseed', 'Retail Rush', 'Weblog'] },
+  { name: 'MongoDB', cap: 'Mongo', group: 'Backend', usedIn: ['Resource Management', 'Raseed', 'Retail Rush', 'Weblog'] },
   { name: 'TanStack Query', cap: 'Query', group: 'State & data', usedIn: ['Ada Lovelace Technologies'] },
-  { name: 'REST API', cap: 'REST', group: 'State & data', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Resource Management', 'Retail Rush', 'Weblog'] },
+  { name: 'REST API', cap: 'REST', group: 'State & data', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Resource Management', 'Raseed', 'Retail Rush', 'Weblog'] },
   { name: 'Postman', cap: 'Postman', group: 'Tools', usedIn: ['T72 Endeavours'] },
 ]
 
@@ -141,8 +141,8 @@ export const projects: Project[] = [
     kind: 'GST invoice maker',
     dates: 'Dec 2026',
     description:
-      'Makes GST invoices for Indian businesses. It works out CGST, SGST and IGST, shows the invoice while you type, and downloads it as a PDF with a UPI code to pay. It also finds typing mistakes in a GSTIN and adds up the tax for each month.',
-    stack: ['React', 'TypeScript', 'Redux Toolkit', 'React Router', 'Tailwind CSS', 'React PDF', 'Vitest'],
+      'Makes GST invoices for Indian businesses. It works out CGST, SGST and IGST, shows the invoice while you type, and downloads it as a PDF with a UPI code to pay. It also finds typing mistakes in a GSTIN and adds up the tax for each month. You can try it without an account, or sign up to keep your invoices on every device.',
+    stack: ['React', 'TypeScript', 'Redux Toolkit', 'React Router', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'React PDF', 'Vitest'],
     live: 'https://raseed-gst.vercel.app/',
     code: 'https://github.com/Rashijain2709/raseed',
   },
