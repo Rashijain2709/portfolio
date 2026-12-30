@@ -9,6 +9,7 @@ export const profile = {
   heroPhoto: './rashi.png',
   aboutPhoto: './rashi-smile.jpg',
   email: 'rjrashijain2709@gmail.com',
+  mobile: '+91 8435551292',
   linkedin: 'https://www.linkedin.com/in/rjrashi2709/',
   github: 'https://github.com/Rashijain2709',
   instagram: 'https://www.instagram.com/rjrashi_27',

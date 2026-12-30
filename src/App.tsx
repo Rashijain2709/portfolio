@@ -14,7 +14,7 @@ const GROUPS: { name: SkillGroup; className: string }[] = [
 
 const external = { target: '_blank', rel: 'noreferrer' }
 
-const NAV = [['about', 'About'], ['skills', 'Skills'], ['projects', 'Projects'], ['services', 'Services'], ['work', 'Experience'], ['contact', 'Contact']]
+const NAV = [['top', 'Home'], ['about', 'About'], ['skills', 'Skills'], ['projects', 'Projects'], ['services', 'Services'], ['work', 'Experience'], ['contact', 'Contact']]
 
 function Social() {
   return (
@@ -278,7 +278,11 @@ function Contact() {
     <footer className="contact" id="contact">
       <div className="wrap">
         <h2>Contact me</h2>
-        <p className="contact-line">LinkedIn: <a href={profile.linkedin} {...external}>{profile.name}</a></p>
+        <ul className="contact-list">
+          <li>Email: <a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li>Mobile: <a href={`tel:${profile.mobile.replace(/\s/g, '')}`}>{profile.mobile}</a></li>
+          <li>LinkedIn: <a href={profile.linkedin} {...external}>{profile.name}</a></li>
+        </ul>
         <a className="button on-dark chat" href={gmail} {...external}>Let’s Chat</a>
       </div>
       <p className="colophon">
