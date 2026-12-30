@@ -11,6 +11,7 @@ export const profile = {
   email: 'rjrashijain2709@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rjrashi2709/',
   github: 'https://github.com/Rashijain2709',
+  instagram: 'https://www.instagram.com/rjrashi_27',
   resume: './Rashi_Jain_Frontend_Developer.pdf', // file in public/
 }
 

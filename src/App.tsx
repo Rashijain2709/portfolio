@@ -25,6 +25,9 @@ function Social() {
       <a href={profile.github} {...external} aria-label="GitHub">
         <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z" /></svg>
       </a>
+      <a href={profile.instagram} {...external} aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4.2" /><circle cx="17" cy="7" r="1.3" fill="currentColor" stroke="none" /></svg>
+      </a>
     </div>
   )
 }
@@ -267,31 +270,21 @@ function Learning() {
   )
 }
 
+// Opens a new Gmail message to Rashi, ready to write.
+const gmail = `https://mail.google.com/mail/?view=cm&fs=1&tf=cm&to=${encodeURIComponent(profile.email)}`
+
 function Contact() {
-  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle')
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email)
-      setStatus('copied')
-    } catch {
-      setStatus('failed')
-    }
-    setTimeout(() => setStatus('idle'), 2500)
-  }
   return (
     <footer className="contact" id="contact">
       <div className="wrap">
         <h2>Contact me</h2>
-        <p className="contact-intro">Have a job, a project or a question? Send me an email.</p>
-        <a className="email" href={`mailto:${profile.email}`}>{profile.email}</a>
-        <div className="actions">
-          <button className="button on-dark" type="button" onClick={copy} aria-live="polite">
-            {status === 'copied' ? 'Email copied' : status === 'failed' ? 'Copy blocked, select it above' : 'Copy email'}
-          </button>
-          <a className="button on-dark" href={profile.resume} download>Download resume</a>
-          <a className="button on-dark" href={profile.linkedin} {...external}>LinkedIn</a>
-          <a className="button on-dark" href={profile.github} {...external}>GitHub</a>
-        </div>
+        <ul className="contact-list">
+          <li>Email: <a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+          <li>LinkedIn: <a href={profile.linkedin} {...external}>{profile.name}</a></li>
+          <li>GitHub: <a href={profile.github} {...external}>{profile.name}</a></li>
+          <li>Instagram: <a href={profile.instagram} {...external}>{profile.name}</a></li>
+        </ul>
+        <a className="button on-dark chat" href={gmail} {...external}>Let’s Chat</a>
       </div>
       <p className="colophon">
         <span>Created by <a href="#top" title="Back to top">{profile.name}</a></span>
