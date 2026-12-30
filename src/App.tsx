@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { education, jobs, profile, projects, services, skills, training, type Project, type SkillGroup } from './data'
 
 // Text renders immediately; the 3D code loads after it.
-const HeroScene = lazy(() => import('./scenes/HeroScene'))
 const KeyboardScene = lazy(() => import('./scenes/KeyboardScene'))
 
 const GROUPS: { name: SkillGroup; className: string }[] = [
@@ -38,8 +37,15 @@ function Header() {
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
   }, [open])
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const check = () => setScrolled(window.scrollY > 40)
+    check()
+    window.addEventListener('scroll', check, { passive: true })
+    return () => window.removeEventListener('scroll', check)
+  }, [])
   return (
-    <header className="site-header">
+    <header className={`site-header${scrolled || open ? ' solid' : ''}${scrolled && !open ? ' scrolled' : ''}`}>
       <a className="monogram" href="#top" aria-label="Rashi Jain, back to top">RJ</a>
       <button className="menu-button" type="button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Close' : 'Menu'}</button>
       <nav id="menu" className={open ? 'open' : undefined} aria-label="Main">
@@ -51,22 +57,17 @@ function Header() {
 }
 
 function Hero() {
-  const [apart, setApart] = useState(true)
   return (
     <section className="hero" id="top">
-      <Suspense fallback={<div className="hero-stage" />}>
-        <HeroScene apart={apart} />
-      </Suspense>
+      <div className="hero-photo">
+        <img src={profile.heroPhoto} alt="Rashi Jain, smiling, in a black top" fetchPriority="high" />
+      </div>
       <div className="hero-copy">
-        <p className="hello">Hello, I’m</p>
-        <h1>Rashi Jain</h1>
+        <p className="hello">Hello,</p>
+        <h1>I’m Rashi Jain</h1>
         <p className="role">{profile.role}</p>
-        <p className="lede">I build React and TypeScript interfaces for business portals, payment apps and online shops, from {profile.location}.</p>
-        <div className="actions">
-          <a className="button primary" href="#contact">Hire me</a>
-          <a className="button" href="#projects">See my projects</a>
-        </div>
-        <button className="toggle-3d" type="button" onClick={() => setApart(!apart)}>{apart ? 'Put the 3D page together' : 'Take the 3D page apart'}</button>
+        <p className="place">{profile.location}</p>
+        <a className="button" href="#contact">Hire me</a>
       </div>
     </section>
   )
@@ -74,26 +75,28 @@ function Hero() {
 
 function About() {
   return (
-    <section className={`about wrap section${profile.photo ? ' with-photo' : ''}`} id="about">
-      {profile.photo && <img className="photo" src={profile.photo} alt="Rashi Jain" width="800" height="1000" />}
-      <div className="about-text">
-        <h2>About me</h2>
-        <p className="big">I turn complicated work into screens that are <mark>clear</mark>, <mark>fast</mark> and easy to use.</p>
-        <p>
-          I am a frontend developer at {jobs[0].company}, where I built the interface of an ERP portal in React and TypeScript. Before that
-          I worked on a digital payment app: money transfers, bill payments and e-gifts.
-        </p>
-        <p>
-          I studied {education.degree.replace('B.Tech, ', '')} at {education.school}. In my own projects I also build the server and the database, which helps me
-          work well with backend teams.
-        </p>
-        <a className="button" href={profile.resume} download>Download resume</a>
+    <section className="wrap section" id="about">
+      <h2>About me</h2>
+      <div className="about">
+        <div className="photo">
+          <img src={profile.aboutPhoto} alt="Rashi Jain, close up, smiling" width="1030" height="1214" loading="lazy" />
+        </div>
+        <div className="about-text">
+          <h3>I turn complicated work into screens that are easy to use</h3>
+          <p>
+            I am a frontend developer in {profile.location}, with {profile.experience} years of experience. At {jobs[0].company} I built the
+            interface of an ERP portal in React and TypeScript, from sign-in to the admin pages.
+          </p>
+          <p>
+            Before that I worked at T72 Endeavours on a digital payment app: money transfers, bill payments and e-gifts.
+          </p>
+          <p>
+            I studied {education.degree.replace('B.Tech, ', '')} at {education.school}. In my own projects I also build the server and the database, which helps me
+            work well with backend teams.
+          </p>
+          <a className="button" href={profile.resume} download>Download CV</a>
+        </div>
       </div>
-      <dl className="facts">
-        <div><dt>years of experience</dt><dd>{profile.experience}</dd></div>
-        <div><dt>projects you can open online</dt><dd>{projects.filter((p) => p.live).length}</dd></div>
-        <div><dt>tools and languages</dt><dd>{skills.length}</dd></div>
-      </dl>
     </section>
   )
 }
@@ -101,7 +104,7 @@ function About() {
 function Work() {
   return (
     <section className="wrap section" id="work">
-      <h2>Where I’ve worked</h2>
+      <h2>My experience</h2>
       <ol className="jobs">
         {jobs.map((job) => (
           <li key={job.dates} className="job">
@@ -127,16 +130,21 @@ function Skills() {
   return (
     <section className="skills" id="skills">
       <div className="wrap section">
-        <div className="section-head">
-          <h2>My skills</h2>
-          <p className="skill-detail" aria-live="polite">
-            <strong>{skill.name}</strong>
-            <span>{skill.usedIn.length ? `Where I’ve used it: ${skill.usedIn.join(', ')}` : skill.group}</span>
-          </p>
+        <h2>My skills</h2>
+        <div className="skills-main">
+          <div className="skills-copy">
+            <h3>The tools I use at work and in my own projects</h3>
+            <p>I mostly build with React and TypeScript, and I can also write the API and the database behind a page. Pick a key to see where I have used it.</p>
+            <p className="years"><strong>{profile.experience}</strong><span>Years of<br />experience</span></p>
+            <p className="skill-detail" aria-live="polite">
+              <strong>{skill.name}</strong>
+              <span>{skill.usedIn.length ? `Where I’ve used it: ${skill.usedIn.join(', ')}` : skill.group}</span>
+            </p>
+          </div>
+          <Suspense fallback={<div className="keyboard-stage" />}>
+            <KeyboardScene active={active} onSelect={setActive} />
+          </Suspense>
         </div>
-        <Suspense fallback={<div className="keyboard-stage" />}>
-          <KeyboardScene active={active} onSelect={setActive} />
-        </Suspense>
         <div className="skill-groups">
           {GROUPS.map((g) => (
             <div key={g.name}>
@@ -173,11 +181,11 @@ function ProjectLinks({ project }: { project: Project }) {
 function Projects() {
   return (
     <section className="wrap section" id="projects">
-      <h2>My projects</h2>
+      <h2>My latest projects</h2>
       <p className="section-intro">These are real pictures of the live sites. <span className="mouse-hint">Rest your mouse on one to see more of the page.</span></p>
       <div className="projects">
         {projects.filter((p) => p.image).map((p) => (
-          <article key={p.id} className={`project tone-${p.id}`}>
+          <article key={p.id} className="project">
             <a className="project-shot" href={p.live} {...external} tabIndex={-1} aria-hidden="true">
               <img src={p.image} alt="" loading="lazy" />
             </a>
@@ -185,7 +193,7 @@ function Projects() {
               <h3>{p.name}</h3>
               <p className="project-kind">{p.kind}</p>
               <p>{p.description}</p>
-              <ul className="stack" aria-label="Built with">{p.stack.map((s) => <li key={s}>{s}</li>)}</ul>
+              <p className="quiet">{p.stack.join(', ')}</p>
               <ProjectLinks project={p} />
             </div>
           </article>
@@ -206,17 +214,25 @@ function Projects() {
   )
 }
 
+const ICONS = {
+  screen: 'M3 4h18v12H3zM8 20h8M12 16v4',
+  card: 'M3 5h18v14H3zM3 10h18M7 15h4',
+  data: 'M4 8h15l-4-4M20 16H5l4 4',
+  server: 'M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01',
+}
+
 function Services() {
   return (
     <section className="services" id="services">
       <div className="wrap section">
-        <h2>What I can do for you</h2>
+        <h2>My services</h2>
         <ul>
           {services.map((s) => (
             <li key={s.name}>
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[s.icon]} /></svg>
               <h3>{s.name}</h3>
               <p>{s.text}</p>
-              <p className="proof">Done for: {s.proof}</p>
+              <p className="quiet">Done for: {s.proof}</p>
             </li>
           ))}
         </ul>
@@ -265,7 +281,7 @@ function Contact() {
   return (
     <footer className="contact" id="contact">
       <div className="wrap">
-        <h2>Let’s work together</h2>
+        <h2>Contact me</h2>
         <p className="contact-intro">Have a job, a project or a question? Send me an email.</p>
         <a className="email" href={`mailto:${profile.email}`}>{profile.email}</a>
         <div className="actions">
@@ -276,8 +292,11 @@ function Contact() {
           <a className="button on-dark" href={profile.linkedin} {...external}>LinkedIn</a>
           <a className="button on-dark" href={profile.github} {...external}>GitHub</a>
         </div>
-        <p className="colophon"><span>{profile.location}</span><span>© {new Date().getFullYear()} Rashi Jain. All rights reserved.</span></p>
       </div>
+      <p className="colophon">
+        <span>Created by <a href="#top" title="Back to top">{profile.name}</a></span>
+        <span>© {new Date().getFullYear()} All rights reserved</span>
+      </p>
     </footer>
   )
 }
@@ -297,6 +316,9 @@ export default function App() {
         <Learning />
       </main>
       <Contact />
+      <a className="to-top" href="#top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7" /></svg>
+      </a>
     </>
   )
 }

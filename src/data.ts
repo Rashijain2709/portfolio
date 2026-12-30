@@ -5,7 +5,9 @@ export const profile = {
   role: 'Frontend Developer',
   location: 'Mumbai, India',
   experience: '2.5',
-  photo: '', // a file in public/, for example './rashi.jpg'. Empty hides the photo.
+  // Photos in public/. The hero one has its background removed (a .png).
+  heroPhoto: './rashi.png',
+  aboutPhoto: './rashi-smile.jpg',
   email: 'rjrashijain2709@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rjrashi2709/',
   github: 'https://github.com/Rashijain2709',
@@ -62,7 +64,6 @@ export const jobs: Job[] = [
     dates: 'Nov 2023 – Jan 2024',
     place: 'Pune',
     points: [
-      'Developed data-driven applications with Flask and FastAPI on the backend.',
       'Integrated machine learning algorithms into data processing.',
       'Processed big data with PySpark, Hive and Hadoop.',
     ],
@@ -70,11 +71,11 @@ export const jobs: Job[] = [
 ]
 
 // What Rashi can do, and where it was done before.
-export const services: { name: string; text: string; proof: string }[] = [
-  { name: 'Web app interfaces', text: 'Screens in React and TypeScript, from sign-in to admin pages, split into parts a team can reuse.', proof: 'ERP portal, Ada Lovelace Technologies' },
-  { name: 'Payments and online shops', text: 'Money transfers, bill payments, carts and checkout, with clear steps and useful error messages.', proof: 'Payment app at T72 Endeavours, and Retail Rush' },
-  { name: 'APIs and live data', text: 'REST APIs connected with TanStack Query, Redux or Context API, so the screen always shows the latest data.', proof: 'Ada Lovelace Technologies and T72 Endeavours' },
-  { name: 'Full stack projects', text: 'The server too: Node.js, Express and MongoDB, with accounts, roles and tests, put online.', proof: 'Retail Rush and Resource Management' },
+export const services: { icon: 'screen' | 'card' | 'data' | 'server'; name: string; text: string; proof: string }[] = [
+  { icon: 'screen', name: 'Web app interfaces', text: 'Screens in React and TypeScript, from sign-in to admin pages, split into parts a team can reuse.', proof: 'ERP portal, Ada Lovelace Technologies' },
+  { icon: 'card', name: 'Payments and online shops', text: 'Money transfers, bill payments, carts and checkout, with clear steps and useful error messages.', proof: 'Payment app at T72 Endeavours, and Retail Rush' },
+  { icon: 'data', name: 'APIs and live data', text: 'REST APIs connected with TanStack Query, Redux or Context API, so the screen always shows the latest data.', proof: 'Ada Lovelace Technologies and T72 Endeavours' },
+  { icon: 'server', name: 'Full stack projects', text: 'The server too: Node.js, Express and MongoDB, with accounts, roles and tests, put online.', proof: 'Retail Rush and Resource Management' },
 ]
 
 export type SkillGroup = 'Language' | 'Interface' | 'State & data' | 'Backend' | 'Tools'
@@ -87,8 +88,7 @@ export const skills: Skill[] = [
   { name: 'CSS3', cap: 'CSS3', group: 'Language', usedIn: ['Movie Watchlist', 'Weblog', 'Edusphere', 'AgePulse'] },
   { name: 'JavaScript (ES6+)', cap: 'JS', group: 'Language', usedIn: ['T72 Endeavours', 'Retail Rush', 'Movie Watchlist', 'Weblog', 'Edusphere', 'Spotify Clone'] },
   { name: 'TypeScript', cap: 'TS', group: 'Language', usedIn: ['Ada Lovelace Technologies', 'Resource Management'] },
-  { name: 'Python', cap: 'Python', group: 'Language', usedIn: ['RedBeryl Tech Solutions', 'QuantumCommerce Pro'] },
-  { name: 'SQL', cap: 'SQL', group: 'Language', usedIn: ['QuantumCommerce Pro'] },
+  { name: 'SQL', cap: 'SQL', group: 'Language', usedIn: [] },
   { name: 'Git', cap: 'Git', group: 'Tools', usedIn: [] },
   { name: 'React.js', cap: 'React', group: 'Interface', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Resource Management', 'Retail Rush', 'Movie Watchlist', 'Weblog', 'Edusphere'] },
   { name: 'Next.js', cap: 'Next', group: 'Interface', usedIn: [] },
@@ -100,13 +100,12 @@ export const skills: Skill[] = [
   { name: 'Node.js', cap: 'Node', group: 'Backend', usedIn: ['Resource Management', 'Retail Rush', 'Weblog'] },
   { name: 'Express.js', cap: 'Express', group: 'Backend', usedIn: ['Resource Management', 'Retail Rush', 'Weblog'] },
   { name: 'MongoDB', cap: 'Mongo', group: 'Backend', usedIn: ['Resource Management', 'Retail Rush', 'Weblog'] },
-  { name: 'Flask', cap: 'Flask', group: 'Backend', usedIn: ['RedBeryl Tech Solutions', 'QuantumCommerce Pro'] },
   { name: 'TanStack Query', cap: 'Query', group: 'State & data', usedIn: ['Ada Lovelace Technologies'] },
   { name: 'REST API', cap: 'REST', group: 'State & data', usedIn: ['Ada Lovelace Technologies', 'T72 Endeavours', 'Resource Management', 'Retail Rush', 'Weblog'] },
-  { name: 'Postman', cap: 'Postman', group: 'Tools', usedIn: ['T72 Endeavours', 'QuantumCommerce Pro'] },
+  { name: 'Postman', cap: 'Postman', group: 'Tools', usedIn: ['T72 Endeavours'] },
 ]
 
-export type ProjectId = 'resources' | 'shopper' | 'movies' | 'weblog' | 'edusphere' | 'quantum' | 'agepulse' | 'spotify'
+export type ProjectId = 'resources' | 'shopper' | 'movies' | 'weblog' | 'edusphere' | 'agepulse' | 'spotify'
 
 export type Project = {
   id: ProjectId
@@ -178,15 +177,6 @@ export const projects: Project[] = [
     code: 'https://github.com/Rashijain2709/Edusity',
   },
   {
-    id: 'quantum',
-    name: 'QuantumCommerce Pro',
-    kind: 'E-commerce management system',
-    dates: 'Nov 2023 – Jan 2024',
-    description:
-      'A management system for online stores, with advanced SQL queries on MySQL, a Flask backend, and CRUD operations validated in Postman.',
-    stack: ['Python', 'Flask', 'MySQL', 'Postman'],
-  },
-  {
     id: 'agepulse',
     name: 'AgePulse',
     image: './projects/agepulse.jpg',
@@ -222,10 +212,4 @@ export const training: { name: string; by: string; dates: string; link?: string 
     link: 'https://drive.google.com/file/d/1PU8AGukaUMtJrtKpfVyGLJeeGH2orSmj/view?usp=drive_link',
   },
   { name: 'Cloud Computing', by: 'NPTEL', dates: 'Aug 2022 – Sep 2022' },
-  {
-    name: 'Programming with Python',
-    by: 'Internshala',
-    dates: 'May 2021 – Jul 2021',
-    link: 'https://trainings.internshala.com/s/v/489/67fc66b3',
-  },
 ]

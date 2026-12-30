@@ -65,7 +65,7 @@ export default function Stage({ children, className, label, camera }: Props) {
             />
             <Environment resolution={128} frames={1}>
               <Lightformer intensity={2.2} position={[0, 6, 3]} scale={[10, 5, 1]} />
-              <Lightformer intensity={1.2} position={[-6, 1, 4]} scale={[4, 8, 1]} color="#cfdaff" />
+              <Lightformer intensity={1.2} position={[-6, 1, 4]} scale={[4, 8, 1]} color="#ffe3ec" />
               <Lightformer intensity={1} position={[6, -1, 4]} scale={[4, 8, 1]} color="#ffe6da" />
             </Environment>
             <Suspense fallback={null}>{children}</Suspense>

@@ -9,7 +9,7 @@ import { skills, type SkillGroup } from '../data'
 
 export const GROUP_COLORS: Record<SkillGroup, { key: string; text: string }> = {
   Language: { key: C.white, text: C.ink },
-  Interface: { key: C.cobalt, text: C.white },
+  Interface: { key: C.berry, text: C.white },
   'State & data': { key: C.coral, text: C.ink },
   Backend: { key: C.sun, text: C.ink },
   Tools: { key: C.sky, text: C.ink },
@@ -115,6 +115,8 @@ function Keyboard({ active, onSelect }: { active: number; onSelect: (i: number) 
   const still = useRef(reducedMotion())
   const cols = viewport.aspect > 1.05 ? 7 : 3
   const rows = Math.ceil(skills.length / cols)
+  // A short last row is centred.
+  const inRow = (i: number) => Math.min(cols, skills.length - Math.floor(i / cols) * cols)
   const pitch = 1.08
   const w = cols * pitch
   const d = rows * pitch
@@ -134,14 +136,14 @@ function Keyboard({ active, onSelect }: { active: number; onSelect: (i: number) 
   return (
     <group ref={root} rotation-x={tilt} scale={scale}>
       <RoundedBox args={[w + 0.42, 0.5, d + 0.42]} radius={0.18} smoothness={4} position-y={-0.52} castShadow receiveShadow>
-        <meshStandardMaterial color="#2a3558" roughness={0.5} />
+        <meshStandardMaterial color="#4a1f4a" roughness={0.5} />
       </RoundedBox>
       {ready &&
         skills.map((s, i) => (
           <Key
             key={s.name}
             index={i}
-            x={((i % cols) - (cols - 1) / 2) * pitch}
+            x={((i % cols) - (inRow(i) - 1) / 2) * pitch}
             z={(Math.floor(i / cols) - (rows - 1) / 2) * pitch}
             active={active === i}
             onSelect={onSelect}

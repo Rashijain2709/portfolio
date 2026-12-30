@@ -1,12 +1,12 @@
 export const C = {
-  mist: '#dfe5f3',
+  mist: '#f6e6e1',
   white: '#ffffff',
-  ink: '#17203a',
-  cobalt: '#2f4bff',
-  coral: '#ff5a36',
-  sun: '#ffc531',
-  sky: '#9db4ff',
-  line: '#c3cde6',
+  ink: '#2b1230',
+  berry: '#a81f55',
+  coral: '#f0713a',
+  sun: '#ffc14d',
+  sky: '#f3b7b0',
+  line: '#e8cfcb',
 }
 
 export const reducedMotion = () =>
