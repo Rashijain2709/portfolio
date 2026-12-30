@@ -278,12 +278,7 @@ function Contact() {
     <footer className="contact" id="contact">
       <div className="wrap">
         <h2>Contact me</h2>
-        <ul className="contact-list">
-          <li>Email: <a href={`mailto:${profile.email}`}>{profile.email}</a></li>
-          <li>LinkedIn: <a href={profile.linkedin} {...external}>{profile.name}</a></li>
-          <li>GitHub: <a href={profile.github} {...external}>{profile.name}</a></li>
-          <li>Instagram: <a href={profile.instagram} {...external}>{profile.name}</a></li>
-        </ul>
+        <p className="contact-line">LinkedIn: <a href={profile.linkedin} {...external}>{profile.name}</a></p>
         <a className="button on-dark chat" href={gmail} {...external}>Let’s Chat</a>
       </div>
       <p className="colophon">
