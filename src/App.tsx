@@ -197,6 +197,9 @@ function ProjectWindow({ project, onClose }: { project: Project; onClose: () => 
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
         </button>
         <h2 id="project-window-title">{project.name}</h2>
+        <div className="star-line" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9z" /></svg>
+        </div>
         <img src={project.image} alt={`The ${project.name} site`} />
         <h3>{project.kind}</h3>
         <p>{project.description}</p>

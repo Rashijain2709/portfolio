@@ -131,6 +131,9 @@ html:has(.project-window[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .project-window::backdrop { background: rgb(43 18 48 / 65%); }
 .project-panel { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 1.1rem; width: min(100%, 66rem); margin-inline: auto; padding: 1rem clamp(1rem, 4vw, 2rem) clamp(2rem, 5vw, 3.5rem); border-radius: 14px; background: var(--white); }
 .project-panel h2 { text-align: center; }
+.star-line { display: flex; align-items: center; gap: 1rem; color: var(--berry); }
+.star-line::before, .star-line::after { content: ''; width: clamp(4rem, 18vw, 7rem); height: 4px; border-radius: 4px; background: var(--grad); }
+.star-line::after { transform: scaleX(-1); }
 .project-panel img { display: block; width: min(100%, 46rem); height: auto; margin-block: .75rem 1rem; border-radius: 8px; box-shadow: 0 0 0 1px var(--line), 0 12px 32px rgb(43 18 48 / 16%); }
 .project-panel h3 { font-size: 1.6rem; text-align: center; }
 .project-panel p { width: min(100%, 46rem); }
